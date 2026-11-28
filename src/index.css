@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-cream: #FFF7FA;
+    --pastel-pink: #FFD6E4;
+    --pastel-mint: #D4F0F0;
+    --pastel-blue: #DCEEF8;
+    --pastel-yellow: #FFF5BA;
+    --pastel-lavender: #F3E8FF;
+    --pastel-peach: #FFE2E8;
+    --earth-brown: #F5C2D3;
+    --ink-dark: #4A1F31;
+    --ink-muted: #7C4D61;
+  }
+
+  html,
+  body {
+    font-family: 'Kanit', system-ui, -apple-system, sans-serif;
+    background-color: #FFF3F7;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(255, 204, 222, 0.42), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(255, 218, 232, 0.38), transparent 40%),
+      radial-gradient(rgba(238, 138, 169, 0.28) 1.5px, transparent 1.5px);
+    background-size: 100% 100%, 100% 100%, 26px 26px;
+    color: #3D1F2C;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pastel-card {
+  box-shadow: 0 12px 32px -12px rgba(190, 65, 110, 0.14), 0 2px 10px -2px rgba(190, 65, 110, 0.07);
+}
+
+.pastel-btn {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+}
+
+.pastel-btn:active {
+  transform: scale(0.98);
+}
+
+@keyframes seasonal-twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes seasonal-snow-drift {
+  0% {
+    transform: translateY(-8px) translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(105vh) translateX(18px);
+    opacity: 0;
+  }
+}
+
+.seasonal-twinkle {
+  animation: seasonal-twinkle 2.1s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.seasonal-snowflake {
+  animation: seasonal-snow-drift linear infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pastel-btn {
+    transition: none;
+  }
+  .seasonal-twinkle,
+  .seasonal-snowflake {
+    animation: none !important;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 7mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet-wrapper {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    backdrop-filter: none !important;
+  }
+
+  .print-only-sheet-card {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .qr-print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
